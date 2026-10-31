@@ -38,7 +38,6 @@ def clean_dataframe(raw):
         values = cleaned[col]
         invalid = values.notna() & ~values.str.fullmatch(pattern, na=False)
         if invalid.any():
-            # Sayıya çevrilemeyen dolu bir değeri sessizce eksik yapma.
             examples = [(int(i) + 2, str(v)) for i, v in values[invalid].head(10).items()]
             raise ValueError(
                 f"{col}: {int(invalid.sum())} beklenmeyen biçim. "
@@ -108,7 +107,6 @@ def main():
         raise RuntimeError("Ham kaynak değişti; çıktı üretimi durduruldu.")
     DESTINATION.parent.mkdir(parents=True, exist_ok=True)
     cleaned.to_csv(DESTINATION, index=False, encoding="utf-8")
-    # CSV tür saklamaz; yeniden okurken rapordaki türleri açıkça uygula.
     restored = pd.read_csv(DESTINATION, dtype=cleaned.dtypes.to_dict())
     pd.testing.assert_frame_equal(cleaned, restored)
     if hashlib.sha256(SOURCE.read_bytes()).hexdigest() != source_hash:

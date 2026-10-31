@@ -134,9 +134,9 @@ kopyadır; formül benzeri metinlere elektronik tablo güvenliği için ön ek e
 
 Veri veya raporlar değiştiğinde görünümü yeniden üretin:
 
-Windows: `.\.venv-windows\Scripts\python.exe arayuz_olustur.py`
+Windows: `.\.venv-windows\Scripts\python.exe arayuz_olusturma.py`
 
-Mac: `.venv/bin/python -B arayuz_olustur.py`
+Mac: `.venv/bin/python -B arayuz_olusturma.py`
 
 `sablon.html` geliştirme şablonudur; sunum için `index.html` açılmalıdır.
 Arayüz model eğitmez ve tahmin üretmez. Gösterilen zaman görünümün oluşturulma
@@ -168,3 +168,12 @@ yalnızca HTML geri alınırsa sonraki üretimde yeni tasarım tekrar oluşur.
 
 İlk açık mavi sürüm `arayuz/yedek-acik-mavi/`, bu eklemelerden önceki
 geliştirilmiş sürüm `arayuz/yedek-gelistirilmis-mavi/` içinde korunur.
+
+## Jupyter Notebook ile adım adım gösterim
+
+`Veri_Madenciligi_Adim_Adim.ipynb`, mevcut kodları ve kayıtlı çıktıları açıklar.
+Kurulum/açılış için [JUPYTER_KULLANIM.md](JUPYTER_KULLANIM.md) kullanılır.
+Mac ve Windows'ta her bilgisayar kendi `.venv-notebook` ortamını kurar.
+İlk hücre eksik proje dosyalarını ve sabit paket sürümlerini kontrol eder;
+hata varsa doğru çekirdeğin seçilmesi ve kurulumun tamamlanması gerektiğini belirtir.
+Defter yeni model eğitmez veya kaynak veriyi değiştirmez.

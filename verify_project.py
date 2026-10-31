@@ -25,7 +25,6 @@ def main():
     clu = json.loads((base / "data/clustering/manifest.json").read_text(encoding="utf-8"))
     for manifest in [reg, clu]:
         for relative, expected in manifest["source_sha256"].items():
-            # Windows manifest paths and Git LF/CRLF conversion are portable.
             source = base.joinpath(*PureWindowsPath(relative).parts)
             content = source.read_bytes()
             candidates = {hashlib.sha256(content).hexdigest()}

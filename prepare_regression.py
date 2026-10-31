@@ -60,7 +60,6 @@ def main():
     feature_names = preprocessor.get_feature_names_out().tolist()
     numeric_fit = preprocessor.named_transformers_["numeric"]
     categorical_fit = preprocessor.named_transformers_["categorical"]
-    # Eğitim/test ayrılığı, satır sırası, sonluluk ve öğrenilen istatistikler.
     assert X_train.index.intersection(X_test.index).empty
     assert set(X_train.index).union(X_test.index) == set(data.index)
     assert X_train.index.equals(y_train.index) and X_test.index.equals(y_test.index)
@@ -76,7 +75,6 @@ def main():
         values = X_test[col].fillna("Unknown")
         unknowns[col] = {"unseen_test_rows": int((~values.isin(categories)).sum()),
                          "train_categories": len(categories)}
-    # Testte yepyeni kategori oluştuğunda dönüşümün çalıştığını doğrula.
     probe = X_test.head(1).copy()
     probe.loc[:, "brand"] = "__UNSEEN_BRAND_CHECK__"
     assert preprocessor.transform(probe).shape[1] == len(feature_names)
@@ -86,7 +84,6 @@ def main():
     sparse.save_npz(OUTPUT / "X_test.npz", test_matrix)
     np.save(OUTPUT / "y_train.npy", y_train.to_numpy())
     np.save(OUTPUT / "y_test.npy", y_test.to_numpy())
-    # Çapraz doğrulamada dönüşümleri her katın kendi eğitiminde yeniden öğrenmek için.
     for name, values, targets in [("train", X_train, y_train), ("test", X_test, y_test)]:
         raw_split = values.copy()
         raw_split.insert(0, "source_csv_row", values.index + 2)
@@ -103,7 +100,6 @@ def main():
         "test_source_csv_rows": (X_test.index + 2).tolist(),
     }
     (OUTPUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    # Kaydedilen matris, hedef ve ön işleyici aynı sonucu veriyor mu?
     restored = joblib.load(OUTPUT / "preprocessor.joblib")
     np.testing.assert_allclose(restored.transform(X_test).toarray(), test_matrix.toarray())
     assert (sparse.load_npz(OUTPUT / "X_train.npz") != train_matrix).nnz == 0

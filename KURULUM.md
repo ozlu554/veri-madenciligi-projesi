@@ -5,6 +5,13 @@ bilgisayarlar arasında kopyalanmaz. Ortak doğrudan bağımlılıklar
 `requirements.txt` içinde sabitlenmiştir; alt bağımlılıklar işletim sistemi
 ve Python sürümüne göre farklı olabilir.
 
+Bu sürüm listesi Python **3.9–3.12** içindir. Windows için 64 bit Python 3.12
+kullanın; Python 3.13 ve üzeriyle bu sabit sürümleri kurmayın. Mac'te de ortam
+oluşturmadan önce `python3 --version` sonucunu kontrol edin.
+
+Notebook için ayrı ortam ve komutlar [JUPYTER_KULLANIM.md](JUPYTER_KULLANIM.md)
+içindedir. Analiz ortamıyla Notebook ortamını karıştırmayın.
+
 ## Windows
 
 Proje klasöründe çalışın. Yeni kurulumda Python 3.12 yüklüyse ortamı bir kez oluşturun:

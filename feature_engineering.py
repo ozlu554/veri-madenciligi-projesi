@@ -44,7 +44,6 @@ def transmission_group(value):
     if pd.isna(value):
         return pd.NA, "missing_source"
     text = str(value).lower()
-    # Manuel mod içeren açık otomatik etiket, manuel şanzıman sayılmaz.
     text_without_modes = re.sub(r"(?:sport\s*&\s*)?manual\s+modes?", "", text)
     automatic = bool(re.search(r"\bautomatic\b|\bauto\b|\ba\s*/\s*t\b|\bat\b", text))
     manual = bool(re.search(r"\bmanual\b|\bm\s*/\s*t\b|\bmt\b", text_without_modes))
@@ -60,7 +59,6 @@ def transmission_group(value):
         return "Manual", "extracted"
     if automatic:
         return "Automatic", "extracted"
-    # 'Dual Shift Mode', 'Variable', vites sayısı vb. için mekanizma tahmini yok.
     return pd.NA, "no_explicit_match"
 
 

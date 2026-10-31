@@ -24,7 +24,6 @@ def build():
                  for key in ['regression', 'clustering']}
     payload = {'tables': tables, 'reports': reports, 'manifests': manifests,
                'generated': datetime.now(timezone.utc).isoformat()}
-    # HTML içindeki veri metni script etiketini kapatamaz.
     encoded = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     template = (BASE / 'arayuz' / 'sablon.html').read_text(encoding='utf-8')
     output = BASE / 'arayuz' / 'index.html'

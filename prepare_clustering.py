@@ -51,7 +51,6 @@ def main():
     np.testing.assert_allclose(scaler.center_, np.median(filled, axis=0))
     q1, q3 = np.percentile(filled, [25, 75], axis=0)
     iqr = q3 - q1
-    # Bu veri için IQR sıfır değil; sklearn sıfıra çok yakın aralıklarda böleni 1 yapar.
     assert (iqr > 0).all()
     np.testing.assert_allclose(scaler.scale_, iqr)
     np.testing.assert_allclose(matrix, (filled - scaler.center_) / scaler.scale_)
@@ -61,7 +60,6 @@ def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     np.save(OUTPUT / "X_clustering.npy", matrix)
     pd.DataFrame(matrix, columns=FEATURES).to_csv(OUTPUT / "X_clustering.csv", index=False)
-    # Yorumlama verisi matristen ayrı tutulur; fiyat ve kategoriler uzaklık girdisi değildir.
     context = source.copy()
     context.insert(0, "source_csv_row", source.index + 2)
     context.to_csv(OUTPUT / "interpretation_context.csv", index=False)

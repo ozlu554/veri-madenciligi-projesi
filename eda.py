@@ -10,7 +10,6 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 OUTPUT = BASE / "reports" / "eda"
-# Matplotlib önbelleğini de proje içinde tut.
 os.environ.setdefault("MPLCONFIGDIR", str(BASE / ".matplotlib-cache"))
 
 import matplotlib
