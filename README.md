@@ -1,12 +1,59 @@
-# İkinci El Araç Verisi: Modelleme Öncesi Hazırlık
+# İkinci El Araç Verisi: Hazırlık ve Algoritma Karşılaştırması
+
+## Ders 2–7 ekleri ve güncel sonuçlar
+
+### Modeli anlamak: yeni gösterimler
+
+Beş algoritmalı karşılaştırma korunarak özgün sütunlar için eğitim CV katlarında
+karıştırma etkisi, eğitimden belirlenen eşiklerle test alt grup hataları ve
+802 test aracını/yöntemini seçerek gerçek fiyat–tahmin–hata ekranı eklendi.
+Kayıtlı modeller ve önceki skorlar değiştirilmedi. Notebook'ta bölüm 14,
+arayüzde Model sonuçları içinde görülebilir. Ayrıntılar:
+[Yorumlama raporu](reports/insights/YORUMLAMA_RAPORU.md).
+
+Yeniden üretmek için `python model_insights.py`, ardından
+`python update_notebook_results.py`, `python arayuz_olusturma.py` ve
+`python verify_extensions.py` çalıştırılır. İlk komut kayıtlı modelin kopyalarını
+yalnız eğitim CV katlarında öğrenir; kayıtlı modele yazmaz veya yeni parametre seçmez.
+
+Veri hazırlığına ek olarak beş regresyon algoritması eğitildi ve karşılaştırıldı.
+CV MAE ile Gradient Boosting seçildi; sabit test MAE 17.306,18 ve R² 0,125.
+Test MAE'sinde Random Forest daha düşük çıktı; seçim test sonuçlarına göre
+değiştirilmedi. Kısa rapor: [Eklemeler özeti](reports/EKLEMELER_OZETI.md).
+PCA, ölçekleme/ayrıklaştırma, benzer araçlar, veri sözlüğü ve ayrı fiyat grubu
+sınıflandırması eklendi. Notebook'ta 8–13. bölümler, arayüzde **Model sonuçları**
+sekmesi mevcut. Aşağıdaki eski kapsam anlatımı ilk veri hazırlığı aşamasına aittir.
+
+Yeni ekleri üretme sırası (proje ortamının Python'u ile):
+
+```text
+python course_extensions.py
+python train_models.py
+python update_notebook_results.py
+python arayuz_olusturma.py
+python verify_project.py
+python verify_extensions.py
+```
+
+Windows'ta `python` yerine `.\.venv-windows\Scripts\python.exe`, Mac'te
+`.venv/bin/python` kullanılabilir. Model eğitimi bilgisayara göre birkaç dakika
+sürebilir. Mevcut sonuçları görmek için eğitimi tekrar çalıştırmak gerekmez.
+`train_models.py` yeni model çıktılarını, son iki üretim komutu Notebook'un
+etiketli ek hücrelerini ve HTML'i günceller. Model girdilerinde kayıt numarası
+ve hedef yoktur. Ek doğrulayıcı yeniden eğitim yapmaz.
+
+Kayıtlı modellerin ortam sürümleri `reports/models/results.json` içindedir;
+Mac'te bu yeni deneylerin çalıştırılması henüz doğrulanmadı. Gerçek Jupyter
+çekirdeğinde yeniden çalıştırma için JUPYTER_KULLANIM.md rehberini kullanın.
 
 Proje ekibi: Tuğçe ve İlayda.
 
 ## Amaç ve mevcut durum
 
-Amaç; keşifsel veri analizi, temizleme ve özellik mühendisliği uygulayarak
-veriyi regresyon ve kümeleme için ayrı biçimlerde hazırlamaktır. Tahmin veya
-kümeleme modeli eğitilmedi; doğruluk, R², hata metriği ya da küme skoru üretilmedi.
+İlk aşamanın amacı; keşifsel veri analizi, temizleme ve özellik mühendisliği
+uygulayarak veriyi regresyon ve kümeleme için ayrı biçimlerde hazırlamaktı.
+Sonraki ders eklerinde fiyat modelleri eğitildi ve performansları ölçüldü;
+kümeleme modeli hâlâ eğitilmedi.
 
 Ham veri `used_cars.csv`: 4.009 kayıt, 12 sütun. Kaynak: Taeef Najib,
 [Used Car Price Prediction Dataset (Kaggle)](https://www.kaggle.com/datasets/taeefnajib/used-car-price-prediction-dataset).

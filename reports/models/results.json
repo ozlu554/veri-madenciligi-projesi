@@ -1,0 +1,326 @@
+{
+  "selection_metric": "5-fold CV MAE (training only)",
+  "selected_model": "Gradient Boosting",
+  "train_rows": 3207,
+  "test_rows": 802,
+  "scores": [
+    {
+      "model": "Gradient Boosting",
+      "cv_MAE": 10327.264400407952,
+      "cv_MAE_std": 1437.1372344011068,
+      "cv_RMSE": 25550.882076033296,
+      "cv_R2": 0.7447488516594023,
+      "cv_train_MAE": 8630.970473078523,
+      "best_params": "{\"model__loss\": \"huber\", \"model__max_depth\": 3, \"model__n_estimators\": 150}",
+      "test_MAE": 17306.180552560378,
+      "test_RMSE": 133734.2457733121,
+      "test_R2": 0.12498904936500765,
+      "negative_test_predictions": 0
+    },
+    {
+      "model": "Random Forest",
+      "cv_MAE": 10448.244829230269,
+      "cv_MAE_std": 1658.1002149966516,
+      "cv_RMSE": 24733.097212606688,
+      "cv_R2": 0.7618018943032798,
+      "cv_train_MAE": 5380.820650109771,
+      "best_params": "{\"model__max_depth\": null, \"model__min_samples_leaf\": 2}",
+      "test_MAE": 16986.06695455871,
+      "test_RMSE": 129999.14547583647,
+      "test_R2": 0.1731833419866864,
+      "negative_test_predictions": 0
+    },
+    {
+      "model": "kNN Regresyon",
+      "cv_MAE": 10847.796522011264,
+      "cv_MAE_std": 1277.1140398633497,
+      "cv_RMSE": 26256.331843683613,
+      "cv_R2": 0.7266913876330492,
+      "cv_train_MAE": 1.287048398140985,
+      "best_params": "{\"model__n_neighbors\": 5, \"model__weights\": \"distance\"}",
+      "test_MAE": 18243.770645281835,
+      "test_RMSE": 129734.8212474434,
+      "test_R2": 0.17654221777635737,
+      "negative_test_predictions": 0
+    },
+    {
+      "model": "Lineer Regresyon (log hedef)",
+      "cv_MAE": 11526.364134734642,
+      "cv_MAE_std": 1462.639025778805,
+      "cv_RMSE": 28417.96630937098,
+      "cv_R2": 0.6839158473538289,
+      "cv_train_MAE": 11128.164736771516,
+      "best_params": "{}",
+      "test_MAE": 19438.542385399243,
+      "test_RMSE": 137575.4573071336,
+      "test_R2": 0.07400177774834027,
+      "negative_test_predictions": 0
+    },
+    {
+      "model": "Regresyon Ağacı",
+      "cv_MAE": 13669.189796418528,
+      "cv_MAE_std": 1684.9774604223142,
+      "cv_RMSE": 32929.0704366436,
+      "cv_R2": 0.5682422344247613,
+      "cv_train_MAE": 9393.749777758814,
+      "best_params": "{\"model__max_depth\": 10, \"model__min_samples_leaf\": 5}",
+      "test_MAE": 21033.51030068761,
+      "test_RMSE": 129773.36755228604,
+      "test_R2": 0.17605281994449717,
+      "negative_test_predictions": 0
+    },
+    {
+      "model": "Lineer Regresyon",
+      "cv_MAE": 15668.162561120675,
+      "cv_MAE_std": 1210.0627880798208,
+      "cv_RMSE": 32160.913522318064,
+      "cv_R2": 0.5820603288743026,
+      "cv_train_MAE": 15090.184173105921,
+      "best_params": "{}",
+      "test_MAE": 23745.029261776705,
+      "test_RMSE": 137007.21304788574,
+      "test_R2": 0.08163550087090943,
+      "negative_test_predictions": 65
+    },
+    {
+      "model": "Medyan başlangıç",
+      "cv_MAE": 25641.249666846485,
+      "cv_MAE_std": 2553.012018231273,
+      "cv_RMSE": 51620.49531779207,
+      "cv_R2": -0.05408886397891295,
+      "cv_train_MAE": 25577.563647974184,
+      "best_params": "{}",
+      "test_MAE": 32865.97007481297,
+      "test_RMSE": 144218.91711273376,
+      "test_R2": -0.01758965514338584,
+      "negative_test_predictions": 0
+    }
+  ],
+  "source_sha256": {
+    "used_cars.csv": "faad2565d2da11cd0d3d2b38e9deb08f44c34c0c6b4e27004f8140d1de22e242",
+    "data\\used_cars_features.csv": "4efaa5660753f1dab8768eea3834119eda45d44929e3d0cd39a99e048b42a277",
+    "data\\regression\\train_before_preprocessing.csv": "16603ec5000f04809b6426c0a6f1a3f3f4db942aeaac7d2d911872a34c773cff",
+    "data\\regression\\test_before_preprocessing.csv": "c5223bdf3276851c8c3c608713d9e2bb269841247250bf6333703cc185c0c259"
+  },
+  "classification": {
+    "description": "Eğitim fiyat medyanı 31300.00 eşik alındı: 0=eşiğin altı, 1=eşiğe eşit/üstü. Bu yapay bir ders etiketi, gerçek ucuz/pahalı veya lüks araç sınıfı değildir.",
+    "threshold": 31300.0,
+    "selected_by_cv": "kNN",
+    "train_class_counts": {
+      "1": 1605,
+      "0": 1602
+    },
+    "test_class_counts": {
+      "0": 410,
+      "1": 392
+    },
+    "scores": [
+      {
+        "model": "Karar Ağacı",
+        "cv_macro_F1": 0.872335319840208,
+        "test_accuracy": 0.8678304239401496,
+        "test_macro_F1": 0.8676913690920862,
+        "test_ROC_AUC": 0.9420607267297163,
+        "confusion_matrix": [
+          [
+            361,
+            49
+          ],
+          [
+            57,
+            335
+          ]
+        ],
+        "classification_report": {
+          "0": {
+            "precision": 0.8636363636363636,
+            "recall": 0.8804878048780488,
+            "f1-score": 0.8719806763285024,
+            "support": 410.0
+          },
+          "1": {
+            "precision": 0.8723958333333334,
+            "recall": 0.8545918367346939,
+            "f1-score": 0.8634020618556701,
+            "support": 392.0
+          },
+          "accuracy": 0.8678304239401496,
+          "macro avg": {
+            "precision": 0.8680160984848485,
+            "recall": 0.8675398208063714,
+            "f1-score": 0.8676913690920862,
+            "support": 802.0
+          },
+          "weighted avg": {
+            "precision": 0.8679178001964785,
+            "recall": 0.8678304239401496,
+            "f1-score": 0.8677876378330533,
+            "support": 802.0
+          }
+        },
+        "best_params": {
+          "model__max_depth": 6,
+          "model__min_samples_leaf": 10
+        }
+      },
+      {
+        "model": "kNN",
+        "cv_macro_F1": 0.8867735731153319,
+        "test_accuracy": 0.8877805486284289,
+        "test_macro_F1": 0.887755419400989,
+        "test_ROC_AUC": 0.9577557242409159,
+        "confusion_matrix": [
+          [
+            362,
+            48
+          ],
+          [
+            42,
+            350
+          ]
+        ],
+        "classification_report": {
+          "0": {
+            "precision": 0.8960396039603961,
+            "recall": 0.8829268292682927,
+            "f1-score": 0.8894348894348895,
+            "support": 410.0
+          },
+          "1": {
+            "precision": 0.8793969849246231,
+            "recall": 0.8928571428571429,
+            "f1-score": 0.8860759493670886,
+            "support": 392.0
+          },
+          "accuracy": 0.8877805486284289,
+          "macro avg": {
+            "precision": 0.8877182944425096,
+            "recall": 0.8878919860627178,
+            "f1-score": 0.887755419400989,
+            "support": 802.0
+          },
+          "weighted avg": {
+            "precision": 0.8879050570002677,
+            "recall": 0.8877805486284289,
+            "f1-score": 0.887793113242149,
+            "support": 802.0
+          }
+        },
+        "best_params": {
+          "model__n_neighbors": 35
+        }
+      },
+      {
+        "model": "Gaussian Naive Bayes",
+        "cv_macro_F1": 0.6976616450183689,
+        "test_accuracy": 0.7194513715710723,
+        "test_macro_F1": 0.7057600587012351,
+        "test_ROC_AUC": 0.8495240169238427,
+        "confusion_matrix": [
+          [
+            375,
+            35
+          ],
+          [
+            190,
+            202
+          ]
+        ],
+        "classification_report": {
+          "0": {
+            "precision": 0.6637168141592921,
+            "recall": 0.9146341463414634,
+            "f1-score": 0.7692307692307693,
+            "support": 410.0
+          },
+          "1": {
+            "precision": 0.8523206751054853,
+            "recall": 0.5153061224489796,
+            "f1-score": 0.6422893481717011,
+            "support": 392.0
+          },
+          "accuracy": 0.7194513715710723,
+          "macro avg": {
+            "precision": 0.7580187446323887,
+            "recall": 0.7149701343952215,
+            "f1-score": 0.7057600587012351,
+            "support": 802.0
+          },
+          "weighted avg": {
+            "precision": 0.7559022424521944,
+            "recall": 0.7194513715710723,
+            "f1-score": 0.7071845883639928,
+            "support": 802.0
+          }
+        },
+        "best_params": {
+          "model__var_smoothing": 1e-06
+        }
+      },
+      {
+        "model": "Çoğunluk başlangıç",
+        "cv_macro_F1": 0.3335412335412335,
+        "test_accuracy": 0.48877805486284287,
+        "test_macro_F1": 0.32830820770519265,
+        "test_ROC_AUC": 0.5,
+        "confusion_matrix": [
+          [
+            0,
+            410
+          ],
+          [
+            0,
+            392
+          ]
+        ],
+        "classification_report": {
+          "0": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 410.0
+          },
+          "1": {
+            "precision": 0.48877805486284287,
+            "recall": 1.0,
+            "f1-score": 0.6566164154103853,
+            "support": 392.0
+          },
+          "accuracy": 0.48877805486284287,
+          "macro avg": {
+            "precision": 0.24438902743142144,
+            "recall": 0.5,
+            "f1-score": 0.32830820770519265,
+            "support": 802.0
+          },
+          "weighted avg": {
+            "precision": 0.23890398691550424,
+            "recall": 0.48877805486284287,
+            "f1-score": 0.3209396943153005,
+            "support": 802.0
+          }
+        },
+        "best_params": {}
+      }
+    ]
+  },
+  "selected_test_metrics": {
+    "MAE": 17306.180552560378,
+    "RMSE": 133734.2457733121,
+    "R2": 0.12498904936500765
+  },
+  "test_error_diagnostics": {
+    "largest_error_source_csv_row": 695,
+    "actual_price": 2954083.0,
+    "predicted_price": 33576.27812002722,
+    "squared_error_share": 0.5946436513610746,
+    "maximum_training_price": 749950.0
+  },
+  "runtime_versions": {
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  }
+}

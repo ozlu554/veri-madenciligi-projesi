@@ -1,0 +1,9 @@
+method,bin,left_miles,right_miles,count,right_inclusive
+uniform,1,100.0,101325.0,3150,False
+uniform,2,101325.0,202550.0,794,False
+uniform,3,202550.0,303775.0,61,False
+uniform,4,303775.0,405000.0,4,True
+quantile,1,100.0,23044.0,1002,False
+quantile,2,23044.0,52775.0,1002,False
+quantile,3,52775.0,94100.0,1001,False
+quantile,4,94100.0,405000.0,1004,True

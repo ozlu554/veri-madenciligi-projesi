@@ -1,5 +1,16 @@
 # Jupyter Notebook: Mac ve Windows
 
+## Yeni ders/model sonuçları
+
+Defterin 8–13. bölümlerinde beş regresyon ailesi, CV/test karşılaştırması,
+PCA, ölçekleme, benzer araçlar ve ayrı fiyat grubu sınıflandırması bulunur.
+Bu ek hücreler mevcut sonuçları okur; Run All model eğitimini başlatmaz.
+Mevcut ilk hücreler korunmuştur. Sonuçlar kaydedildiğinden çalıştırmadan da
+görülebilir. Yeni ek hücreler Python ile doğrulandı; defterin tamamı bu yeni
+sürümüyle gerçek Jupyter çekirdeğinde yeniden çalıştırılmadı.
+Tekrar eğitim istenirse README'deki yeni üretim sırası izlenir.
+Aşağıdaki önceki Mac çekirdek doğrulaması yalnız ilk 12 kod hücresine aittir.
+
 Mevcut analiz kodları, veriler ve arayüz değişmeden kullanılır.
 Notebook için ayrı `.venv-notebook` ortamı vardır; `.venv` veya `.venv-windows`
 üzerine kurulum yapılmaz. Ortam klasörleri paylaşılmaz; her bilgisayar kendi

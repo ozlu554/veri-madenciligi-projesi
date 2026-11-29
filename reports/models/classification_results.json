@@ -1,0 +1,202 @@
+{
+  "description": "Eğitim fiyat medyanı 31300.00 eşik alındı: 0=eşiğin altı, 1=eşiğe eşit/üstü. Bu yapay bir ders etiketi, gerçek ucuz/pahalı veya lüks araç sınıfı değildir.",
+  "threshold": 31300.0,
+  "selected_by_cv": "kNN",
+  "train_class_counts": {
+    "1": 1605,
+    "0": 1602
+  },
+  "test_class_counts": {
+    "0": 410,
+    "1": 392
+  },
+  "scores": [
+    {
+      "model": "Karar Ağacı",
+      "cv_macro_F1": 0.872335319840208,
+      "test_accuracy": 0.8678304239401496,
+      "test_macro_F1": 0.8676913690920862,
+      "test_ROC_AUC": 0.9420607267297163,
+      "confusion_matrix": [
+        [
+          361,
+          49
+        ],
+        [
+          57,
+          335
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.8636363636363636,
+          "recall": 0.8804878048780488,
+          "f1-score": 0.8719806763285024,
+          "support": 410.0
+        },
+        "1": {
+          "precision": 0.8723958333333334,
+          "recall": 0.8545918367346939,
+          "f1-score": 0.8634020618556701,
+          "support": 392.0
+        },
+        "accuracy": 0.8678304239401496,
+        "macro avg": {
+          "precision": 0.8680160984848485,
+          "recall": 0.8675398208063714,
+          "f1-score": 0.8676913690920862,
+          "support": 802.0
+        },
+        "weighted avg": {
+          "precision": 0.8679178001964785,
+          "recall": 0.8678304239401496,
+          "f1-score": 0.8677876378330533,
+          "support": 802.0
+        }
+      },
+      "best_params": {
+        "model__max_depth": 6,
+        "model__min_samples_leaf": 10
+      }
+    },
+    {
+      "model": "kNN",
+      "cv_macro_F1": 0.8867735731153319,
+      "test_accuracy": 0.8877805486284289,
+      "test_macro_F1": 0.887755419400989,
+      "test_ROC_AUC": 0.9577557242409159,
+      "confusion_matrix": [
+        [
+          362,
+          48
+        ],
+        [
+          42,
+          350
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.8960396039603961,
+          "recall": 0.8829268292682927,
+          "f1-score": 0.8894348894348895,
+          "support": 410.0
+        },
+        "1": {
+          "precision": 0.8793969849246231,
+          "recall": 0.8928571428571429,
+          "f1-score": 0.8860759493670886,
+          "support": 392.0
+        },
+        "accuracy": 0.8877805486284289,
+        "macro avg": {
+          "precision": 0.8877182944425096,
+          "recall": 0.8878919860627178,
+          "f1-score": 0.887755419400989,
+          "support": 802.0
+        },
+        "weighted avg": {
+          "precision": 0.8879050570002677,
+          "recall": 0.8877805486284289,
+          "f1-score": 0.887793113242149,
+          "support": 802.0
+        }
+      },
+      "best_params": {
+        "model__n_neighbors": 35
+      }
+    },
+    {
+      "model": "Gaussian Naive Bayes",
+      "cv_macro_F1": 0.6976616450183689,
+      "test_accuracy": 0.7194513715710723,
+      "test_macro_F1": 0.7057600587012351,
+      "test_ROC_AUC": 0.8495240169238427,
+      "confusion_matrix": [
+        [
+          375,
+          35
+        ],
+        [
+          190,
+          202
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.6637168141592921,
+          "recall": 0.9146341463414634,
+          "f1-score": 0.7692307692307693,
+          "support": 410.0
+        },
+        "1": {
+          "precision": 0.8523206751054853,
+          "recall": 0.5153061224489796,
+          "f1-score": 0.6422893481717011,
+          "support": 392.0
+        },
+        "accuracy": 0.7194513715710723,
+        "macro avg": {
+          "precision": 0.7580187446323887,
+          "recall": 0.7149701343952215,
+          "f1-score": 0.7057600587012351,
+          "support": 802.0
+        },
+        "weighted avg": {
+          "precision": 0.7559022424521944,
+          "recall": 0.7194513715710723,
+          "f1-score": 0.7071845883639928,
+          "support": 802.0
+        }
+      },
+      "best_params": {
+        "model__var_smoothing": 1e-06
+      }
+    },
+    {
+      "model": "Çoğunluk başlangıç",
+      "cv_macro_F1": 0.3335412335412335,
+      "test_accuracy": 0.48877805486284287,
+      "test_macro_F1": 0.32830820770519265,
+      "test_ROC_AUC": 0.5,
+      "confusion_matrix": [
+        [
+          0,
+          410
+        ],
+        [
+          0,
+          392
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 410.0
+        },
+        "1": {
+          "precision": 0.48877805486284287,
+          "recall": 1.0,
+          "f1-score": 0.6566164154103853,
+          "support": 392.0
+        },
+        "accuracy": 0.48877805486284287,
+        "macro avg": {
+          "precision": 0.24438902743142144,
+          "recall": 0.5,
+          "f1-score": 0.32830820770519265,
+          "support": 802.0
+        },
+        "weighted avg": {
+          "precision": 0.23890398691550424,
+          "recall": 0.48877805486284287,
+          "f1-score": 0.3209396943153005,
+          "support": 802.0
+        }
+      },
+      "best_params": {}
+    }
+  ]
+}

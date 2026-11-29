@@ -1,5 +1,6 @@
 """Mevcut CSV ve raporlardan çevrimdışı sunum arayüzü üretir; analiz çalıştırmaz."""
 import csv
+import base64
 import json
 from pathlib import Path
 from datetime import datetime, timezone
@@ -24,10 +25,35 @@ def build():
                  for key in ['regression', 'clustering']}
     payload = {'tables': tables, 'reports': reports, 'manifests': manifests,
                'generated': datetime.now(timezone.utc).isoformat()}
+    # Yeni deney sonuçları varsa çevrimdışı HTML içine göm; dosya fetch edilmez.
+    model_results = BASE / 'reports' / 'models' / 'results.json'
+    course_results = BASE / 'reports' / 'course' / 'results.json'
+    if model_results.exists() and course_results.exists():
+        payload['models'] = json.loads(model_results.read_text(encoding='utf-8'))
+        payload['course'] = json.loads(course_results.read_text(encoding='utf-8'))
+        payload['extra_images'] = {}
+        for key, relative in [('comparison', 'models/model_comparison.png'),
+                              ('diagnostics', 'models/prediction_diagnostics.png'),
+                              ('tree', 'models/regression_tree.png'),
+                              ('roc', 'models/classification_roc.png'),
+                              ('pca', 'course/pca.png'), ('scalers', 'course/scalers.png')]:
+            payload['extra_images'][key] = 'data:image/png;base64,' + base64.b64encode(
+                (BASE / 'reports' / relative).read_bytes()).decode('ascii')
+        payload['dictionary'] = list(csv.DictReader((BASE / 'reports/course/data_dictionary.csv').open(encoding='utf-8')))
+        payload['reports']['models'] = (BASE / 'reports/models/MODEL_RAPORU.md').read_text(encoding='utf-8')
+        payload['reports']['course'] = (BASE / 'reports/course/DERS_EKLERI_RAPORU.md').read_text(encoding='utf-8')
+        insights_path = BASE / 'reports/insights/results.json'
+        if insights_path.exists():
+            payload['insights'] = json.loads(insights_path.read_text(encoding='utf-8'))
+            for key in ['feature_importance', 'error_groups']:
+                payload['extra_images'][key] = 'data:image/png;base64,' + base64.b64encode(
+                    (BASE / 'reports/insights' / (key + '.png')).read_bytes()).decode('ascii')
+            payload['reports']['insights'] = (BASE / 'reports/insights/YORUMLAMA_RAPORU.md').read_text(encoding='utf-8')
     encoded = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     template = (BASE / 'arayuz' / 'sablon.html').read_text(encoding='utf-8')
     output = BASE / 'arayuz' / 'index.html'
-    output.write_text(template.replace('__PROJECT_DATA__', encoded), encoding='utf-8')
+    model_js = (BASE / 'arayuz/model_sonuclari.js').read_text(encoding='utf-8') if 'models' in payload else ''
+    output.write_text(template.replace('__PROJECT_DATA__', encoded).replace('__MODEL_RESULTS_JS__', model_js), encoding='utf-8')
     print('Arayüz hazır:', output)
     print('Tarayıcıda açın. Kaynak veri değişmedi; analiz veya model eğitimi yapılmadı.')
 

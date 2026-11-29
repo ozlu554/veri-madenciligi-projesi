@@ -1,0 +1,11 @@
+metric,rank,source_csv_row,brand,model,model_year,distance,price_context_only,imputed_fields
+euclidean,1,943,Ford,Mustang V6,2013,0.10686612139433806,18750.0,0
+euclidean,2,1504,Cadillac,XTS Premium,2013,0.1300014174627228,21995.0,1
+euclidean,3,160,Porsche,Panamera 2,2012,0.14026803174513644,26000.0,0
+euclidean,4,1144,Jeep,Wrangler Unlimited Freedom Edition,2013,0.14938078405686436,35000.0,0
+euclidean,5,3486,Chrysler,300 S,2012,0.1539381551004868,13750.0,0
+manhattan,1,943,Ford,Mustang V6,2013,0.14152317603664966,18750.0,0
+manhattan,2,1442,Ford,Mustang V6 Premium,2013,0.20609196684952963,16000.0,0
+manhattan,3,160,Porsche,Panamera 2,2012,0.21483926829006772,26000.0,0
+manhattan,4,1504,Cadillac,XTS Premium,2013,0.2185847872176791,21995.0,1
+manhattan,5,1978,INFINITI,FX37 Base,2013,0.22827564149826737,23900.0,0

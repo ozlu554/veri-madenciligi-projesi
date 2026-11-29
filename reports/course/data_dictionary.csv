@@ -1,0 +1,19 @@
+column,meaning,measurement_scale,unit_or_note
+brand,Marka,nominal,kategori
+model,Model,nominal,kategori
+model_year,Model yılı,aralık,yıl
+milage,Kat edilen mesafe,oran,mil
+fuel_type,Yakıt türü,nominal,kategori
+engine,Ham motor açıklaması,metin,karma
+transmission,Ham şanzıman açıklaması,metin,kategori
+ext_col,Dış renk,nominal,kategori
+int_col,İç renk,nominal,kategori
+accident,Bildirilen kaza/hasar bilgisi,nominal,kategori; eksik bilinmiyor
+clean_title,Temiz tescil beyanı,nominal,Yes veya eksik; eksik No değildir
+price,İlan fiyatı,oran,$ gösterimi; para birimi kodu doğrulanmadı
+horsepower_hp,Motor gücü,oran,HP
+engine_displacement_l,Motor hacmi,oran,litre
+cylinder_count,Silindir sayısı,oran/ayrık,adet
+transmission_group,Şanzıman grubu,nominal,kategori
+accident_missing,Kaza bilgisi eksikliği,ikili nominal,0/1
+clean_title_missing,Tescil bilgisi eksikliği,ikili nominal,0/1
