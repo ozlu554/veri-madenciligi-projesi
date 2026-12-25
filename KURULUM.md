@@ -72,8 +72,8 @@ dosyalarını yerel çalışma klasöründen silebilir. Ardından her bilgisayar
 yerel ortam oluşturulup `requirements.txt` ile kurulum yapılır.
 
 Kod ve veri paylaşılır; sanal ortamlar paylaşılmaz. EDA, veri temizleme,
-özellik mühendisliği ve modelleme öncesi veri hazırlığı tamamlanmıştır;
-model eğitimi yapılmamıştır. İşlem sırası ve çıktı rehberi README.md'dedir.
+özellik mühendisliği, veri hazırlığı ve altı algoritmalı model karşılaştırması
+tamamlanmıştır. İşlem sırası ve çıktı rehberi README.md'dedir.
 
 ## Doğrulama ve paylaşım
 

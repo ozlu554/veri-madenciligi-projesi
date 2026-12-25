@@ -2,7 +2,7 @@
 
 ## Yeni ders/model sonuçları
 
-Defterin 8–13. bölümlerinde beş regresyon ailesi, CV/test karşılaştırması,
+Defterin 8–14. bölümlerinde altı regresyon algoritması, parametre duyarlılığı, CV/test karşılaştırması,
 PCA, ölçekleme, benzer araçlar ve ayrı fiyat grubu sınıflandırması bulunur.
 Bu ek hücreler mevcut sonuçları okur; Run All model eğitimini başlatmaz.
 Mevcut ilk hücreler korunmuştur. Sonuçlar kaydedildiğinden çalıştırmadan da

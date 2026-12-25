@@ -1,5 +1,4 @@
 """Kayıtlı karşılaştırmayı değiştirmeden model yorumlama ve hata analizi."""
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -15,6 +14,7 @@ import pandas as pd
 from sklearn.base import clone
 from sklearn.inspection import permutation_importance
 from sklearn.model_selection import KFold
+from dosya_ozeti import ozet
 from prepare_regression import NUMERIC, CATEGORICAL
 
 OUT = BASE / "reports/insights"
@@ -25,7 +25,7 @@ def main():
     guarded = [BASE/'used_cars.csv', BASE/'data/models/best_price_model.joblib',
                BASE/'reports/models/results.json', BASE/'reports/models/regression_comparison.csv',
                BASE/'reports/models/test_predictions.csv']
-    hashes = {str(p.relative_to(BASE)): hashlib.sha256(p.read_bytes()).hexdigest() for p in guarded}
+    hashes = {p.relative_to(BASE).as_posix(): ozet(p) for p in guarded}
     result = json.loads((BASE/'reports/models/results.json').read_text(encoding='utf-8'))
     train = pd.read_csv(BASE/'data/regression/train_before_preprocessing.csv')
     test = pd.read_csv(BASE/'data/regression/test_before_preprocessing.csv')
@@ -40,7 +40,7 @@ def main():
         print('Özellik etkisi, eğitim katı:', fold, flush=True)
         fitted = clone(model).fit(train.iloc[a][cols], train.price.iloc[a])
         imp = permutation_importance(fitted, train.iloc[b][cols], train.price.iloc[b],
-                                    scoring='neg_mean_absolute_error', n_repeats=3, random_state=42, n_jobs=1)
+                                    scoring='neg_mean_absolute_error', n_repeats=3, random_state=42, n_jobs=-1)
         importances.append(imp.importances)
     samples = np.concatenate(importances, axis=1)
     importance = pd.DataFrame({'feature': cols, 'MAE_increase': samples.mean(axis=1),
@@ -93,8 +93,9 @@ def main():
              'protected_sha256':hashes,'importance_scope':'training 5-fold validation; 3 permutations per fold; fixed selected parameters'}
     (OUT/'results.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8')
     top=importance.iloc[0]
+    best_test=min(result['scores'],key=lambda r:r['test_MAE'])['model']
     lines=['# Modeli Anlama ve Örnek Tahminler','',
-        'Hocanın istediği beş algoritma, CV/test karşılaştırması ve kazanan seçimi aynen korundu. Kayıtlı model yeniden ayarlanmadı.',
+        'Bu inceleme altı algoritmalı karşılaştırmada CV ile seçilen modeli açıklar; kayıtlı modeli yeniden ayarlamaz.',
         '## Özellik etkisi',
         'Sabit seçilmiş model, eğitim verisinin beş katında yeniden kopyalanıp eğitildi. Her katın ön işlemesi yalnız o katın eğitiminde öğrenildi; doğrulama sütunları üç kez karıştırılarak MAE artışı hesaplandı. Bu kopyalar kayıtlı modeli değiştirmez.',
         f'En yüksek ortalama etki: {top.feature} (MAE artışı {top.MAE_increase:.2f}).',
@@ -104,14 +105,14 @@ def main():
         'Yıl grupları gerçek araç yaşı değildir; veri toplama tarihi bilinmiyor. Grupların örnek sayıları farklıdır, uç değerler ortalamayı etkileyebilir. Bu sonuçlarla yeniden model/parametre seçilmedi.',
         '```text',groups.round(2).to_string(index=False),'```',
         '## Gerçek fiyat ve tahmin ekranı',
-        'Arayüzde testteki 802 araçtan biri ve kayıtlı yedi yöntem sonucundan biri seçilir. Gerçek fiyat, tahmin, yönlü ve mutlak hata görünür. Bu ekran yeni kullanıcı girdisine canlı tahmin yapmaz, kayıtlı test sonuçlarını gösterir. Fiyat bilgisi tahminin girdisi değildir.',
+        'Arayüzde testteki 802 araçtan biri ve kayıtlı yöntem sonuçlarından biri seçilir. Gerçek fiyat, tahmin, yönlü ve mutlak hata görünür. Bu ekran yeni kullanıcı girdisine canlı tahmin yapmaz, kayıtlı test sonuçlarını gösterir. Fiyat bilgisi tahminin girdisi değildir.',
         '## Sonuç ve sınırlar',
-        'CV MAE ile Gradient Boosting seçildi; test MAE’sinde Random Forest daha düşük. Bu farklılık gizlenmedi. Uç fiyatlar nedeniyle düşük test R² ve yüksek RMSE var; tüm araçlar için güvenilir piyasa fiyatı verdiği iddia edilemez.',
+        f'CV MAE ile {winner} seçildi; testte en düşük MAE {best_test} yönteminde. Uç fiyatlar nedeniyle düşük test R² ve yüksek RMSE var; tüm araçlar için güvenilir piyasa fiyatı verdiği iddia edilemez.',
         'Mevcut test hataları artık inceleme amaçlı görüldü; gelecekte bu bulgularla model geliştirilecekse yeni bağımsız değerlendirme verisi veya uygun iç içe doğrulama gerekir.',
-        'Kaynaklar, beş modelin karşılaştırma dosyaları ve kayıtlı seçili model SHA-256 ile kontrol edildi; değişmedi.','']
+        'Kaynaklar, modellerin karşılaştırma dosyaları ve kayıtlı seçili model SHA-256 ile kontrol edildi; değişmedi.','']
     (OUT/'YORUMLAMA_RAPORU.md').write_text('\n'.join(lines),encoding='utf-8')
     for relative,expected in hashes.items():
-        assert hashlib.sha256((BASE/relative).read_bytes()).hexdigest()==expected
+        assert ozet(BASE/relative)==expected
     print('Yorumlama eklendi; mevcut modeller, karşılaştırma ve ham veri korundu.')
 
 

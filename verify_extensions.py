@@ -1,11 +1,11 @@
 """Yeni ders ve model çıktılarını yeniden eğitim yapmadan doğrular."""
-import hashlib
 import json
 from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from dosya_ozeti import ozet
 from course_extensions import similar_vehicles
 from prepare_regression import NUMERIC, CATEGORICAL
 
@@ -15,9 +15,10 @@ BASE = Path(__file__).resolve().parent
 def main():
     r=json.loads((BASE/'reports/models/results.json').read_text(encoding='utf-8'))
     scores=pd.read_csv(BASE/'reports/models/regression_comparison.csv')
-    assert len(scores)==7 and r['selected_model']==scores.sort_values('cv_MAE').iloc[0]['model']
+    algorithms=set(scores.model)-{'Medyan başlangıç'}
+    assert len(algorithms)>=6 and len(scores)==len(algorithms)+1 and r['selected_model']==scores.sort_values('cv_MAE').iloc[0]['model']
     for relative, expected in r['source_sha256'].items():
-        assert hashlib.sha256((BASE/relative).read_bytes()).hexdigest()==expected
+        assert ozet(BASE/relative)==expected
     test=pd.read_csv(BASE/'data/regression/test_before_preprocessing.csv')
     train=pd.read_csv(BASE/'data/regression/train_before_preprocessing.csv')
     assert set(test.source_csv_row).isdisjoint(train.source_csv_row)
@@ -33,6 +34,11 @@ def main():
         assert np.isfinite(vals).all()
         np.testing.assert_allclose([mean_absolute_error(test.price,vals),np.sqrt(mean_squared_error(test.price,vals)),r2_score(test.price,vals)],
                                    [row.test_MAE,row.test_RMSE,row.test_R2])
+    effect=pd.read_csv(BASE/'reports/models/outlier_effect.csv').set_index('model')
+    kept=pred[pred.source_csv_row!=r['test_error_diagnostics']['largest_error_source_csv_row']]
+    assert len(kept)==len(test)-1
+    for name in scores.model:
+        np.testing.assert_allclose(effect.loc[name,'R2_kayitsiz'],r2_score(kept.actual_price,kept[name]))
     for row in r['classification']['scores']:
         assert np.array(row['confusion_matrix']).sum()==len(test)
         assert 0<=row['test_macro_F1']<=1 and 0<=row['test_ROC_AUC']<=1
@@ -63,7 +69,7 @@ def main():
     if insight_path.exists():
         insight=json.loads(insight_path.read_text(encoding='utf-8'))
         for relative, expected in insight['protected_sha256'].items():
-            assert hashlib.sha256((BASE/relative).read_bytes()).hexdigest()==expected,relative
+            assert ozet(BASE/relative)==expected,relative
         assert insight['selected_model']==r['selected_model'] and len(insight['records'])==len(test)
         imp=pd.DataFrame(insight['importance'])
         assert set(imp.feature)==set(NUMERIC+CATEGORICAL)
@@ -78,6 +84,8 @@ def main():
             np.testing.assert_allclose(np.average(group.MAE,weights=group['count']),r['selected_test_metrics']['MAE'])
         assert 'prediction-car' in html and 'prediction-model' in html
         print('Yorumlama kontrolü geçti: önceki modeller/skorlar korundu; 802 örnek tahmin ve grup hataları eşleşti.')
+    assert (BASE/'reports/sensitivity/parameter_sensitivity.png').exists()
+    print(f'{len(algorithms)} algoritma ve medyan başlangıç karşılaştırması doğrulandı.')
     print('EK KONTROLLER GEÇTİ: kaydedilen model yeniden yüklendi; test skorları tekrar hesaplandı.')
     print('PCA, benzerlik, aralık sayıları, kaynak bütünlüğü ve Notebook/HTML çıktı kontrolleri geçti.')
 

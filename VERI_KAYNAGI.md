@@ -31,7 +31,7 @@ standartlaştırıldı; fiyat ve mesafe sayısallaştırıldı; altı özellik e
 regresyon için eğitim/test ayrımı, eksik doldurma, kategorik kodlama ve
 ölçekleme; kümeleme için özellik seçimi, eksik doldurma ve ölçekleme yapıldı.
 Aşamalar `reports/` altında ayrıntılıdır. Raporlar, grafikler ve çevrimdışı
-arayüz bu veri setine dayanır. Hiçbir tahmin veya kümeleme modeli eğitilmedi.
+arayüz bu veri setine dayanır. Fiyat tahmin modelleri bu veriyle eğitildi; kümeleme modeli eğitilmedi.
 
 ## Paylaşımda korunacak atıf
 

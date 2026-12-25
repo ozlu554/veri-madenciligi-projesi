@@ -36,6 +36,8 @@ def build():
                               ('diagnostics', 'models/prediction_diagnostics.png'),
                               ('tree', 'models/regression_tree.png'),
                               ('roc', 'models/classification_roc.png'),
+                              ('sensitivity', 'sensitivity/parameter_sensitivity.png'),
+                              ('target', 'sensitivity/target_transform.png'),
                               ('pca', 'course/pca.png'), ('scalers', 'course/scalers.png')]:
             payload['extra_images'][key] = 'data:image/png;base64,' + base64.b64encode(
                 (BASE / 'reports' / relative).read_bytes()).decode('ascii')
